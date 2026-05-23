@@ -1,19 +1,73 @@
-{% extends "base.html" %}
+{% extends "base.html" %} {% block title %}Tareas{% endblock %} {% block content
+%}
 
-{% block content %}
-<h1>Listado de Tareas</h1>
-<a href="{{ url_for('bp_tarea.create') }}">Nueva Tarea</a>
+<div class="card shadow-sm">
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h3 class="mb-0">Listado de Tareas</h3>
 
-<ul>
-    {% for item in tareas %}
-    <li>Nombre: {{ item.descripcion }}</li>
-    <li>Correo: {{ item.completado }}</li>
-    <br>
-    {% else %}
-    <div>
-        <h1>No hay Tareas</h1>
+      <a href="{{ url_for('bp_tarea.create') }}" class="btn btn-primary btn-sm">
+        Nueva Tarea
+      </a>
     </div>
-    {% endfor %}
-</ul>
+
+    {% if tareas %}
+
+    <table class="table table-hover align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>Descripción</th>
+          <th>Estado</th>
+          <th width="180">Acciones</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for item in tareas %}
+
+        <tr>
+          <td>{{ item.descripcion }}</td>
+
+          <td>
+            {% if item.completado %}
+
+            <span class="badge text-bg-success"> Completado </span>
+
+            {% else %}
+
+            <span class="badge text-bg-secondary"> Pendiente </span>
+
+            {% endif %}
+          </td>
+
+          <td>
+            <a
+              href="{{ url_for('bp_tarea.edit', id=item.id) }}"
+              class="btn btn-warning btn-sm"
+            >
+              Editar
+            </a>
+
+            <form
+              action="{{ url_for('bp_tarea.delete', id=item.id) }}"
+              method="POST"
+              class="d-inline"
+            >
+              <button class="btn btn-danger btn-sm">Eliminar</button>
+            </form>
+          </td>
+        </tr>
+
+        {% endfor %}
+      </tbody>
+    </table>
+
+    {% else %}
+
+    <div class="alert alert-secondary mb-0">No hay tareas registradas.</div>
+
+    {% endif %}
+  </div>
+</div>
 
 {% endblock %}

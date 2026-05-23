@@ -1,66 +1,74 @@
-{% extends "base.html" %} {% block title %}Miembros{% endblock %} {% block
-content %}
+{% extends "base.html" %}
 
-<div class="card shadow-sm">
-  <div class="card-body">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-      <h3 class="mb-0">Listado de Miembros</h3>
+{% block title %}Crear Miembro{% endblock %}
 
-      <a
-        href="{{ url_for('bp_miembro.create') }}"
-        class="btn btn-primary btn-sm"
-      >
-        Nuevo Miembro
-      </a>
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-md-6">
+
+        <div class="card shadow-sm">
+
+            <div class="card-body">
+
+                <h3 class="mb-4">
+                    Crear Miembro
+                </h3>
+
+                <form action="{{ url_for('bp_miembro.create') }}"
+                      method="POST">
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Nombre
+                        </label>
+
+                        <input type="text"
+                               name="nombre"
+                               class="form-control"
+                               placeholder="Nombre Completo">
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Correo
+                        </label>
+
+                        <input type="email"
+                               name="email"
+                               class="form-control"
+                               placeholder="example@gmail.com">
+
+                    </div>
+
+                    <div class="d-flex gap-2">
+
+                        <button type="submit"
+                                class="btn btn-primary">
+
+                            Registrar
+                        </button>
+
+                        <a href="{{ url_for('bp_miembro.index') }}"
+                           class="btn btn-secondary">
+
+                            Volver
+                        </a>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
     </div>
 
-    {% if miembros %}
-
-    <table class="table table-hover align-middle">
-      <thead class="table-light">
-        <tr>
-          <th>Nombre</th>
-          <th>Correo</th>
-          <th width="180">Acciones</th>
-        </tr>
-      </thead>
-
-      <tbody>
-        {% for item in miembros %}
-
-        <tr>
-          <td>{{ item.nombre }}</td>
-
-          <td>{{ item.email }}</td>
-
-          <td>
-            <a
-              href="{{ url_for('bp_miembro.edit', id=item.id) }}"
-              class="btn btn-warning btn-sm"
-            >
-              Editar
-            </a>
-
-            <form
-              action="{{ url_for('bp_miembro.delete', id=item.id) }}"
-              method="POST"
-              class="d-inline"
-            >
-              <button class="btn btn-danger btn-sm">Eliminar</button>
-            </form>
-          </td>
-        </tr>
-
-        {% endfor %}
-      </tbody>
-    </table>
-
-    {% else %}
-
-    <div class="alert alert-secondary mb-0">No hay miembros registrados.</div>
-
-    {% endif %}
-  </div>
 </div>
 
 {% endblock %}
