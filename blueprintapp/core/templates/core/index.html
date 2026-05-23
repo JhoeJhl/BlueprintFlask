@@ -1,11 +1,49 @@
 {% extends 'base.html' %}
 
 {% block content %}
-<h1>Home Page</h1>
 
-<ul>
-    <li><a href="{{ url_for('bp_miembro.index') }}">Miembros</a></li>
-    <li><a href="{{ url_for('bp_tarea.index') }}">Tareas</a></li>
-</ul>
+<div class="container mt-5">
+
+    <div class="card shadow-sm border-0">
+        
+        <div class="card-body p-4">
+
+            <h1 class="h3 mb-4 text-dark">
+                Panel Principal
+            </h1>
+
+            <div class="list-group">
+
+                <a href="{{ url_for('bp_miembro.index') }}"
+                   class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+
+                    <span>
+                        <b>Miembros</b>
+                    </span>
+
+                    <span class="text-muted">
+                        →
+                    </span>
+                </a>
+
+                <a href="{{ url_for('bp_tarea.index') }}"
+                   class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+
+                    <span>
+                        <b>Tareas</b>
+                    </span>
+
+                    <span class="text-muted">
+                        →
+                    </span>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
 
 {% endblock %}
