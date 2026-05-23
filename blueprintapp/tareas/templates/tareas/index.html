@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Listado de Tareas</h1>
+<a href="{{ url_for('bp_tarea.create') }}">Nueva Tarea</a>
+
+<ul>
+    {% for item in tareas %}
+    <li>Nombre: {{ item.descripcion }}</li>
+    <li>Correo: {{ item.completado }}</li>
+    <br>
+    {% else %}
+    <div>
+        <h1>No hay Tareas</h1>
+    </div>
+    {% endfor %}
+</ul>
+
+{% endblock %}
