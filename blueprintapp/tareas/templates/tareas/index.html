@@ -16,6 +16,7 @@
     <table class="table table-hover align-middle">
       <thead class="table-light">
         <tr>
+          <th>ID</th>
           <th>Descripción</th>
           <th>Estado</th>
           <th width="180">Acciones</th>
@@ -26,6 +27,7 @@
         {% for item in tareas %}
 
         <tr>
+          <td>{{item.id}}</td>
           <td>{{ item.descripcion }}</td>
 
           <td>

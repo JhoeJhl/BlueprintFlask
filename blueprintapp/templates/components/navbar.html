@@ -1,0 +1,49 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-semibold" href="/"> Sistema </a>
+
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbar"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    {% if current_user.is_authenticated %}
+
+    <div class=" navbar-collapse" id="navbar">
+      <div class="navbar-nav ms-auto">
+
+        <a class="nav-link" href="{{ url_for('bp_miembro.index') }}">
+          Miembros
+        </a>
+        <a class="nav-link" href="{{ url_for('bp_tarea.index') }}"> Tareas </a>
+        <a class="nav-link" href="{{ url_for('auth.logout') }}">Salir</a>
+
+        </div>
+    </div>
+
+            {% else %}
+
+                <div class="navbar-nav ms-auto align-items-lg-center">
+
+                    <a class="nav-link" href="{{ url_for('auth.login') }}">
+                        Iniciar sesión
+                    </a>
+
+                    <a class="btn btn-light btn-sm ms-lg-2" href="{{ url_for('auth.register') }}">
+                        Registrarse
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+</nav>
+
+<hr>

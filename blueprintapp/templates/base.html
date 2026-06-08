@@ -15,43 +15,8 @@
 </head>
 
 <body class="bg-light">
-
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
-
-        <div class="container">
-
-            <a class="navbar-brand fw-semibold" href="/">
-                Sistema
-            </a>
-
-            <button
-                class="navbar-toggler"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#navbar"
-            >
-                <span class="navbar-toggler-icon"></span>
-            </button>
-
-            <div class="collapse navbar-collapse" id="navbar">
-
-                <div class="navbar-nav ms-auto">
-
-                    <a class="nav-link" href="{{ url_for('bp_miembro.index') }}">
-                        Miembros
-                    </a>
-
-                    <a class="nav-link" href="{{ url_for('bp_tarea.index') }}">
-                        Tareas
-                    </a>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </nav>
+    {% include "components/navbar.html" %}
+    {% include "components/messages.html" %}
 
     <main class="container py-4">
 
@@ -60,6 +25,7 @@
 
     </main>
 
+    {% include "components/footer.html" %}
     <script
         src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js">
     </script>
